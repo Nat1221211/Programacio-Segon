@@ -6,6 +6,7 @@
 
 # Moduls
 import utilitats
+import estadistiques
 
 # Imports Externs
 
@@ -50,6 +51,7 @@ def main():
     utilitats.AfegirRanking(nom, punts)
     ranks = utilitats.LlegirRanking()
     utilitats.MostrarRankingOrdenat(ranks)
+    estadistiques.LlegirJugadors()
 
 if __name__ == "__main__":
     main()
