@@ -9,6 +9,8 @@ import utilitats
 import estadistiques
 
 # Imports Externs
+import os
+
 
 def Demanar(text, opcions = None):
     utilitats.ClearScreen()
@@ -51,6 +53,7 @@ def main():
     utilitats.AfegirRanking(nom, punts)
     ranks = utilitats.LlegirRanking()
     utilitats.MostrarRankingOrdenat(ranks)
+    estadistiques.AfegirJugadors(nom, dif, punts)
     estadistiques.LlegirJugadors()
 
 if __name__ == "__main__":

@@ -9,12 +9,14 @@ def ClearScreen():
     os.system("cls" if os.name == "nt" else "clear")
 
 def CarregarPreguntes(dif):
+    basepath = os.path.dirname(__file__)
+        
     if dif == "Facil":
-        ruta = "Programes/Programacio-Segon/Tasques/Programacio_Modular_Funcions_Avansades/data/preguntes_facil.txt"
+        ruta = os.path.join(basepath, "data", "preguntes_facil.txt")
     elif dif == "Mitja":
-        ruta = "Programes/Programacio-Segon/Tasques/Programacio_Modular_Funcions_Avansades/data/preguntes_mitja.txt"
+        ruta = os.path.join(basepath, "data", "preguntes_mitja.txt")
     elif dif == "Difiçil":
-        ruta = "Programes/Programacio-Segon/Tasques/Programacio_Modular_Funcions_Avansades/data/preguntes_dificil.csv"
+        ruta = os.path.join(basepath, "data", "preguntes_dificil.csv")
 
     questions = []
     try:
@@ -33,7 +35,7 @@ def CarregarPreguntes(dif):
                 questions.append(valors)
         return questions
     except ValueError:
-        print(f"El fitxer falta... ({ruta})")
+        print(f"Ha ocurregut un error...")
     
 
 def FerPreguntes(questions):
@@ -62,13 +64,24 @@ def FerPreguntes(questions):
 def AfegirRanking(nom, puntuacio):
     # crear si el document no existeix, i afegir la capaçalera (nom,punts) 
     try:
-        with open("Programes/Programacio-Segon/Tasques/Programacio_Modular_Funcions_Avansades/data/ranking.csv", "a", encoding="utf-8") as ranking:
+        basepath = os.path.dirname(__file__)
+        ruta = os.path.join(basepath, "data", "ranking.csv")
+        if os.path.exists(ruta):
+            exists = True
+        else:
+            exists = False
+        with open(ruta, "a", encoding="utf-8") as ranking:
+            if exists == False:
+                exists = True
+                ranking.write("nom,punts\n")
             ranking.write(f"{nom},{round(puntuacio, 2)}\n")
+
     except ValueError:
-        print("El fitxer ranking.txt no esta...")
+       print("Ha ocurregut un error...")
 
 def LlegirRanking():
-    ruta = "Programes/Programacio-Segon/Tasques/Programacio_Modular_Funcions_Avansades/data/ranking.csv"
+    basepath = os.path.dirname(__file__)
+    ruta = os.path.join(basepath, "data", "ranking.csv")
     try:
         with open(ruta, "r", encoding="utf-8") as ranking:
             ranks = []

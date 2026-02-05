@@ -1,5 +1,9 @@
-nom,partides,victories,derrotes
-Anna,10,6,4
-Marc,8,3,5
-Júlia,12,9,3
-Eric,5,2,3
+nom,dificultat,partides,victories,derrotes
+Anna,Facil,18,10,8
+Marc,Facil,18,10,8
+Júlia,Facil,18,10,8
+Eric,Facil,18,10,8
+Nat,Difiçil,7,6,1
+Nat,Mitja,4,4,0
+nat,Difiçil,1,1,0
+Nat,Facil,1,1,0
